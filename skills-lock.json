@@ -1,0 +1,46 @@
+{
+  "version": 2,
+  "skills": {
+    "chroma-local": {
+      "source": "chroma-core/agent-skills",
+      "commit": "5669a50e61e11463cf7decaf8c22b59d048a8657",
+      "sourceType": "github",
+      "skillPath": "skills/chroma-local/SKILL.md",
+      "computedHash": "9bd4ab81b844e89fdb442b2675d37ed790ac240ef44b479a194b829e3ecb0ce1"
+    },
+    "design-doc-mermaid": {
+      "source": "spillwavesolutions/design-doc-mermaid",
+      "sourceType": "github",
+      "skillPath": "SKILL.md",
+      "computedHash": ""
+    },
+    "developing-with-streamlit": {
+      "source": "streamlit/agent-skills",
+      "commit": "c69a265613f17cdd69d42e6f67b704214178fae5",
+      "sourceType": "github",
+      "skillPath": "developing-with-streamlit/SKILL.md",
+      "computedHash": "f3a8a72566b27db4972db92d23cb59a944c10c9c5769f6bfb35d295472cdf397"
+    },
+    "pydantic": {
+      "source": "pydantic/skills",
+      "commit": "06d0f39341721a983bd6ac931e3629d2006ed70d",
+      "sourceType": "github",
+      "skillPath": "skills/pydantic/SKILL.md",
+      "computedHash": "434540e43897b5ad8db567d7a77bd71ec0522e10134aaa23941050ca7ff7e1e7"
+    },
+    "python-uv": {
+      "source": "Mindrally/skills",
+      "commit": "7682ca77710e0971eab4e0ae5dddfa281aea0ba5",
+      "sourceType": "github",
+      "skillPath": "python-uv/SKILL.md",
+      "computedHash": "e46928dbbeaa5c831b125fed97c750436ad6c2194f7a8e068b544a3c970ef2d4"
+    },
+    "typer": {
+      "source": "fastapi/typer",
+      "commit": "6d6383fca42f7f451cc04c49b7bf828e18245a53",
+      "sourceType": "github",
+      "skillPath": "typer/.agents/skills/typer/SKILL.md",
+      "computedHash": "7fca6ca4c608ed472c06083680e0ff8d7df454baefbac4c4e1b3f1bb7c9364c6"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+[server]
+# Local single-user app: never listen on the network (D-15).
+address = "127.0.0.1"
+
+[browser]
+gatherUsageStats = false

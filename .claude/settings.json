@@ -1,0 +1,51 @@
+{
+  "enableAllProjectMcpServers": true,
+  "extraKnownMarketplaces": {
+    "claude-video": {
+      "source": {
+        "source": "github",
+        "repo": "bradautomates/claude-video"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "watch@claude-video": true
+  },
+  "permissions": {
+    "deny": [
+      "Bash(git push --force:*)",
+      "Bash(git push -f:*)",
+      "Bash(git reset --hard:*)",
+      "Bash(rm -rf:*)",
+      "Bash(npm install -g:*)",
+      "Bash(npm i -g:*)",
+      "Bash(terraform apply:*)",
+      "Bash(terraform destroy:*)",
+      "Edit(**/*.tf)",
+      "Write(**/*.tf)",
+      "Edit(**/*.tfvars)",
+      "Write(**/*.tfvars)",
+      "Read(**/.env.local)",
+      "mcp__claude_ai_Zapier__gmail_delete_email",
+      "mcp__claude_ai_Zapier__google_drive_delete_file_permanent",
+      "mcp__claude_ai_Zapier__google_sheets_delete_sheet",
+      "mcp__claude_ai_Zapier__zoom_delete_meeting_recordings"
+    ],
+    "ask": [
+      "Bash(git push:*)",
+      "Bash(docker push:*)",
+      "Bash(gh pr merge:*)",
+      "Bash(psql:*)",
+      "Bash(mysql:*)",
+      "Bash(sqlite3:*)",
+      "mcp__claude_ai_Zapier__gmail_send_email",
+      "mcp__claude_ai_Zapier__gmail_reply_to_email",
+      "mcp__claude_ai_Zapier__telegram_send_message",
+      "mcp__claude_ai_Zapier__telegram_send_photo",
+      "mcp__claude_ai_Zapier__telegram_send_poll",
+      "mcp__claude_ai_Zapier__google_drive_delete_file",
+      "mcp__claude_ai_Zapier__google_drive_add_file_sharing_preference",
+      "mcp__claude_ai_Zapier__google_calendar_delete_event"
+    ]
+  }
+}

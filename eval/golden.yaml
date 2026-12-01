@@ -1,0 +1,153 @@
+# Golden set for `rag eval` (US-015, D-13). PDFs live in samples/ (gitignored):
+#   samples/attention.pdf  https://arxiv.org/pdf/1706.03762  (Attention Is All You Need, 15 pages)
+#   samples/rag.pdf        https://arxiv.org/pdf/2005.11401  (RAG for Knowledge-Intensive NLP, 19 pages)
+# expected_pages are 1-based PDF pages that state the answer; verified by text search.
+# Out-of-scope questions avoid every example used inside the papers (e.g. Obama, Divine
+# Comedy, World Cup in the RAG paper), so a refusal really tests the gate and the prompt.
+
+docs:
+  - samples/attention.pdf
+  - samples/rag.pdf
+
+items:
+  # --- Attention Is All You Need ---
+  - question: How many identical layers are in the Transformer encoder stack?
+    doc: attention.pdf
+    expected_pages: [3]
+  - question: How many parallel attention heads does the Transformer use?
+    doc: attention.pdf
+    expected_pages: [5]
+  - question: What is the inner-layer dimensionality of the position-wise feed-forward network?
+    doc: attention.pdf
+    expected_pages: [5]
+  - question: Why are the dot products scaled by one over the square root of d_k?
+    doc: attention.pdf
+    expected_pages: [4]
+  - question: What functions are used to build the positional encodings?
+    doc: attention.pdf
+    expected_pages: [6]
+  - question: What is the per-layer complexity of a self-attention layer?
+    doc: attention.pdf
+    expected_pages: [6]
+  - question: How many sentence pairs are in the WMT 2014 English-German training data?
+    doc: attention.pdf
+    expected_pages: [7]
+  - question: On what hardware were the Transformer models trained?
+    doc: attention.pdf
+    expected_pages: [7, 8]  # p.8 also states "8 P100 GPUs" (annotation fix after run 1)
+  - question: How many warmup steps does the learning rate schedule use?
+    doc: attention.pdf
+    expected_pages: [7]
+  - question: What label smoothing value was used during training?
+    doc: attention.pdf
+    expected_pages: [8]
+  - question: What BLEU score does the big Transformer reach on English-to-German translation?
+    doc: attention.pdf
+    expected_pages: [1, 8]
+  - question: What beam size was used for decoding?
+    doc: attention.pdf
+    expected_pages: [8]
+  - question: Which dataset was used for the English constituency parsing experiments?
+    doc: attention.pdf
+    expected_pages: [9]
+
+  # --- Retrieval-Augmented Generation ---
+  - question: What search method finds the top-K documents for a query?
+    doc: rag.pdf
+    expected_pages: [2, 3]
+  - question: Which pre-trained model is used as the RAG generator?
+    doc: rag.pdf
+    expected_pages: [2, 3]
+  - question: How many parameters does the BART-large generator have?
+    doc: rag.pdf
+    expected_pages: [3]
+  - question: How does RAG-Sequence differ from RAG-Token?
+    doc: rag.pdf
+    expected_pages: [3]
+  - question: What retriever architecture does RAG use?
+    doc: rag.pdf
+    expected_pages: [2, 3]
+  - question: How large are the Wikipedia chunks used as retrieval documents?
+    doc: rag.pdf
+    expected_pages: [4]
+  - question: How many documents are in the Wikipedia index?
+    doc: rag.pdf
+    expected_pages: [4]
+  - question: Which library and approximation are used to build the document index?
+    doc: rag.pdf
+    expected_pages: [4]
+  - question: How many world leaders were used in the index hot-swapping experiment?
+    doc: rag.pdf
+    expected_pages: [7]
+  - question: How accurate is RAG with the 2016 index on 2016 world leaders?
+    doc: rag.pdf
+    expected_pages: [8]
+  - question: What accuracy does RAG reach on NQ when the answer is in no retrieved document?
+    doc: rag.pdf
+    expected_pages: [6]
+  - question: What happens to performance when more documents are retrieved at test time?
+    doc: rag.pdf
+    expected_pages: [8]
+
+  # --- Golden set v2 (2026-11-30, Phase 2 Task 22): paraphrased and detail questions ---
+  # Hybrid retrieval reached 25/25 hit@4 on v1, so these add headroom: wording that does not
+  # copy the paper, and facts stated once in a long section. Pages verified by text search.
+  - question: What exponential decay rate for the second-moment estimates did the optimizer use?
+    doc: attention.pdf
+    expected_pages: [7]
+  - question: How long did training the large model take?
+    doc: attention.pdf
+    expected_pages: [1, 7, 8]
+  - question: How big is the shared source-target vocabulary for English-German?
+    doc: attention.pdf
+    expected_pages: [7]
+  - question: How many sentences are in the English-French training data?
+    doc: attention.pdf
+    expected_pages: [7]
+  - question: What dropout rate did the big model use for English-to-French?
+    doc: attention.pdf
+    expected_pages: [8]
+  - question: How many training steps did the base models run for?
+    doc: attention.pdf
+    expected_pages: [7]
+  - question: What is the output dimensionality of every sub-layer in the model?
+    doc: attention.pdf
+    expected_pages: [3, 5]
+  - question: Which variant of self-attention limits each position to a neighbourhood of size r?
+    doc: attention.pdf
+    expected_pages: [6, 7]
+  - question: What are the two decoding procedures for RAG-Sequence called?
+    doc: rag.pdf
+    expected_pages: [4]
+  - question: How many retrieved documents are used per query during training?
+    doc: rag.pdf
+    expected_pages: [4, 8]
+  - question: In the human evaluation, how often was RAG judged more factual than BART?
+    doc: rag.pdf
+    expected_pages: [6]
+  - question: What hardware were the RAG models trained on?
+    doc: rag.pdf
+    expected_pages: [17]
+  - question: Which toolkit was used to train the RAG models and the BART baselines?
+    doc: rag.pdf
+    expected_pages: [17]
+  - question: Which metric variant gives a higher weight to matching entities for question generation?
+    doc: rag.pdf
+    expected_pages: [5]
+
+  # --- Out of scope: must be NOT_FOUND ---
+  - question: What is the capital of Peru?
+    out_of_scope: true
+  - question: How do I bake sourdough bread at home?
+    out_of_scope: true
+  - question: Who painted the Mona Lisa?
+    out_of_scope: true
+  - question: What is the boiling point of water at sea level in Fahrenheit?
+    out_of_scope: true
+  - question: What is the population of Tokyo?
+    out_of_scope: true
+  # v2: near-domain questions the papers never mention (checked by text search).
+  - question: How many parameters does GPT-3 have?
+    out_of_scope: true
+  - question: Which pretraining objective did RoBERTa remove from BERT?
+    out_of_scope: true

@@ -1,0 +1,24 @@
+# Ignore knowledge base
+_knowledge/
+
+# Python / uv
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.import_linter_cache/
+dist/
+build/
+
+# Local data and secrets (D-15)
+data/
+samples/
+.env.local
+
+# Git Bash crash dumps
+*.stackdump
+
+# Machine-local Claude Code settings
+.claude/settings.local.json

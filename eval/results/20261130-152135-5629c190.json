@@ -1,0 +1,637 @@
+{
+  "created_utc": "20261130-152135",
+  "golden": "eval\\golden.yaml",
+  "config": {
+    "adapters": "real",
+    "embed_model": "nomic-embed-text",
+    "chunk_size": 400,
+    "overlap": 60,
+    "min_fragment": 50,
+    "llm_model": "qwen3:4b-instruct",
+    "top_k": 4,
+    "score_threshold": 0.55,
+    "temperature": 0.1,
+    "num_ctx": 8192
+  },
+  "metrics": {
+    "hit_at_k": 0.88,
+    "citation_validity": 1.0,
+    "refusal_correctness": 1.0,
+    "latency_p50_ms": 21106.26789991511,
+    "latency_p95_ms": 34901.021529978614
+  },
+  "targets": {
+    "hit_at_k": 0.8,
+    "citation_validity": 0.9,
+    "refusal_correctness": 0.8
+  },
+  "results": [
+    {
+      "question": "How many identical layers are in the Transformer encoder stack?",
+      "doc": "attention.pdf",
+      "out_of_scope": false,
+      "expected_pages": [
+        3
+      ],
+      "retrieved_pages": [
+        3,
+        10,
+        9,
+        5
+      ],
+      "status": "ANSWERED",
+      "cited_pages": [
+        3
+      ],
+      "latency_ms": 38282.92569995392,
+      "error": null,
+      "reason": null
+    },
+    {
+      "question": "How many parallel attention heads does the Transformer use?",
+      "doc": "attention.pdf",
+      "out_of_scope": false,
+      "expected_pages": [
+        5
+      ],
+      "retrieved_pages": [
+        2,
+        5,
+        10,
+        10
+      ],
+      "status": "ANSWERED",
+      "cited_pages": [
+        5
+      ],
+      "latency_ms": 23522.001200006343,
+      "error": null,
+      "reason": null
+    },
+    {
+      "question": "What is the inner-layer dimensionality of the position-wise feed-forward network?",
+      "doc": "attention.pdf",
+      "out_of_scope": false,
+      "expected_pages": [
+        5
+      ],
+      "retrieved_pages": [
+        5,
+        6,
+        6,
+        7
+      ],
+      "status": "ANSWERED",
+      "cited_pages": [
+        5
+      ],
+      "latency_ms": 22921.20470001828,
+      "error": null,
+      "reason": null
+    },
+    {
+      "question": "Why are the dot products scaled by one over the square root of d_k?",
+      "doc": "attention.pdf",
+      "out_of_scope": false,
+      "expected_pages": [
+        4
+      ],
+      "retrieved_pages": [
+        4,
+        4,
+        9,
+        6
+      ],
+      "status": "ANSWERED",
+      "cited_pages": [
+        4
+      ],
+      "latency_ms": 30767.58310000878,
+      "error": null,
+      "reason": null
+    },
+    {
+      "question": "What functions are used to build the positional encodings?",
+      "doc": "attention.pdf",
+      "out_of_scope": false,
+      "expected_pages": [
+        6
+      ],
+      "retrieved_pages": [
+        6,
+        6,
+        3,
+        5
+      ],
+      "status": "ANSWERED",
+      "cited_pages": [
+        6
+      ],
+      "latency_ms": 19311.855499981903,
+      "error": null,
+      "reason": null
+    },
+    {
+      "question": "What is the per-layer complexity of a self-attention layer?",
+      "doc": "attention.pdf",
+      "out_of_scope": false,
+      "expected_pages": [
+        6
+      ],
+      "retrieved_pages": [
+        6,
+        5,
+        7,
+        6
+      ],
+      "status": "ANSWERED",
+      "cited_pages": [
+        6
+      ],
+      "latency_ms": 18036.756299901754,
+      "error": null,
+      "reason": null
+    },
+    {
+      "question": "How many sentence pairs are in the WMT 2014 English-German training data?",
+      "doc": "attention.pdf",
+      "out_of_scope": false,
+      "expected_pages": [
+        7
+      ],
+      "retrieved_pages": [
+        7,
+        8,
+        10,
+        8
+      ],
+      "status": "ANSWERED",
+      "cited_pages": [
+        7
+      ],
+      "latency_ms": 23841.824800008908,
+      "error": null,
+      "reason": null
+    },
+    {
+      "question": "On what hardware were the Transformer models trained?",
+      "doc": "attention.pdf",
+      "out_of_scope": false,
+      "expected_pages": [
+        7,
+        8
+      ],
+      "retrieved_pages": [
+        8,
+        3,
+        8,
+        8
+      ],
+      "status": "ANSWERED",
+      "cited_pages": [
+        8
+      ],
+      "latency_ms": 20774.4777998887,
+      "error": null,
+      "reason": null
+    },
+    {
+      "question": "How many warmup steps does the learning rate schedule use?",
+      "doc": "attention.pdf",
+      "out_of_scope": false,
+      "expected_pages": [
+        7
+      ],
+      "retrieved_pages": [
+        7,
+        8,
+        8,
+        10
+      ],
+      "status": "ANSWERED",
+      "cited_pages": [
+        7
+      ],
+      "latency_ms": 16523.564300034195,
+      "error": null,
+      "reason": null
+    },
+    {
+      "question": "What label smoothing value was used during training?",
+      "doc": "attention.pdf",
+      "out_of_scope": false,
+      "expected_pages": [
+        8
+      ],
+      "retrieved_pages": [
+        7,
+        8,
+        5,
+        4
+      ],
+      "status": "NOT_FOUND",
+      "cited_pages": [],
+      "latency_ms": 8258.60120006837,
+      "error": null,
+      "reason": "MODEL_DECLINED"
+    },
+    {
+      "question": "What BLEU score does the big Transformer reach on English-to-German translation?",
+      "doc": "attention.pdf",
+      "out_of_scope": false,
+      "expected_pages": [
+        1,
+        8
+      ],
+      "retrieved_pages": [
+        8,
+        8,
+        10,
+        10
+      ],
+      "status": "ANSWERED",
+      "cited_pages": [
+        8
+      ],
+      "latency_ms": 26815.73169992771,
+      "error": null,
+      "reason": null
+    },
+    {
+      "question": "What beam size was used for decoding?",
+      "doc": "attention.pdf",
+      "out_of_scope": false,
+      "expected_pages": [
+        8
+      ],
+      "retrieved_pages": [
+        9,
+        7,
+        5,
+        6
+      ],
+      "status": "NOT_FOUND",
+      "cited_pages": [],
+      "latency_ms": 22243.027799995616,
+      "error": null,
+      "reason": "MODEL_DECLINED"
+    },
+    {
+      "question": "Which dataset was used for the English constituency parsing experiments?",
+      "doc": "attention.pdf",
+      "out_of_scope": false,
+      "expected_pages": [
+        9
+      ],
+      "retrieved_pages": [
+        9,
+        10,
+        1,
+        12
+      ],
+      "status": "ANSWERED",
+      "cited_pages": [
+        9
+      ],
+      "latency_ms": 29708.941499935463,
+      "error": null,
+      "reason": null
+    },
+    {
+      "question": "What search method finds the top-K documents for a query?",
+      "doc": "rag.pdf",
+      "out_of_scope": false,
+      "expected_pages": [
+        2,
+        3
+      ],
+      "retrieved_pages": [
+        3,
+        8,
+        4,
+        2
+      ],
+      "status": "ANSWERED",
+      "cited_pages": [
+        3
+      ],
+      "latency_ms": 27270.119000109844,
+      "error": null,
+      "reason": null
+    },
+    {
+      "question": "Which pre-trained model is used as the RAG generator?",
+      "doc": "rag.pdf",
+      "out_of_scope": false,
+      "expected_pages": [
+        2,
+        3
+      ],
+      "retrieved_pages": [
+        1,
+        9,
+        2,
+        2
+      ],
+      "status": "ANSWERED",
+      "cited_pages": [
+        2
+      ],
+      "latency_ms": 21438.05799994152,
+      "error": null,
+      "reason": null
+    },
+    {
+      "question": "How many parameters does the BART-large generator have?",
+      "doc": "rag.pdf",
+      "out_of_scope": false,
+      "expected_pages": [
+        3
+      ],
+      "retrieved_pages": [
+        3,
+        19,
+        6,
+        17
+      ],
+      "status": "ANSWERED",
+      "cited_pages": [
+        3
+      ],
+      "latency_ms": 22426.742500043474,
+      "error": null,
+      "reason": null
+    },
+    {
+      "question": "How does RAG-Sequence differ from RAG-Token?",
+      "doc": "rag.pdf",
+      "out_of_scope": false,
+      "expected_pages": [
+        3
+      ],
+      "retrieved_pages": [
+        6,
+        7,
+        3,
+        8
+      ],
+      "status": "ANSWERED",
+      "cited_pages": [
+        3
+      ],
+      "latency_ms": 28914.749899995513,
+      "error": null,
+      "reason": null
+    },
+    {
+      "question": "What retriever architecture does RAG use?",
+      "doc": "rag.pdf",
+      "out_of_scope": false,
+      "expected_pages": [
+        2,
+        3
+      ],
+      "retrieved_pages": [
+        7,
+        2,
+        9,
+        5
+      ],
+      "status": "ANSWERED",
+      "cited_pages": [
+        7
+      ],
+      "latency_ms": 17456.72349992674,
+      "error": null,
+      "reason": null
+    },
+    {
+      "question": "How large are the Wikipedia chunks used as retrieval documents?",
+      "doc": "rag.pdf",
+      "out_of_scope": false,
+      "expected_pages": [
+        4
+      ],
+      "retrieved_pages": [
+        8,
+        1,
+        17,
+        4
+      ],
+      "status": "ANSWERED",
+      "cited_pages": [
+        4
+      ],
+      "latency_ms": 69414.18940003496,
+      "error": null,
+      "reason": null
+    },
+    {
+      "question": "How many documents are in the Wikipedia index?",
+      "doc": "rag.pdf",
+      "out_of_scope": false,
+      "expected_pages": [
+        4
+      ],
+      "retrieved_pages": [
+        17,
+        3,
+        18,
+        8
+      ],
+      "status": "NOT_FOUND",
+      "cited_pages": [],
+      "latency_ms": 26300.441000028513,
+      "error": null,
+      "reason": "MODEL_DECLINED"
+    },
+    {
+      "question": "Which library and approximation are used to build the document index?",
+      "doc": "rag.pdf",
+      "out_of_scope": false,
+      "expected_pages": [
+        4
+      ],
+      "retrieved_pages": [
+        17,
+        3,
+        9,
+        4
+      ],
+      "status": "ANSWERED",
+      "cited_pages": [
+        4
+      ],
+      "latency_ms": 13868.303700000979,
+      "error": null,
+      "reason": null
+    },
+    {
+      "question": "How many world leaders were used in the index hot-swapping experiment?",
+      "doc": "rag.pdf",
+      "out_of_scope": false,
+      "expected_pages": [
+        7
+      ],
+      "retrieved_pages": [
+        8,
+        7,
+        19,
+        10
+      ],
+      "status": "ANSWERED",
+      "cited_pages": [
+        7
+      ],
+      "latency_ms": 28338.69390003383,
+      "error": null,
+      "reason": null
+    },
+    {
+      "question": "How accurate is RAG with the 2016 index on 2016 world leaders?",
+      "doc": "rag.pdf",
+      "out_of_scope": false,
+      "expected_pages": [
+        8
+      ],
+      "retrieved_pages": [
+        8,
+        7,
+        6,
+        10
+      ],
+      "status": "ANSWERED",
+      "cited_pages": [
+        7
+      ],
+      "latency_ms": 13027.224500081502,
+      "error": null,
+      "reason": null
+    },
+    {
+      "question": "What accuracy does RAG reach on NQ when the answer is in no retrieved document?",
+      "doc": "rag.pdf",
+      "out_of_scope": false,
+      "expected_pages": [
+        6
+      ],
+      "retrieved_pages": [
+        8,
+        4,
+        5,
+        5
+      ],
+      "status": "NOT_FOUND",
+      "cited_pages": [],
+      "latency_ms": 11318.574900040403,
+      "error": null,
+      "reason": "MODEL_DECLINED"
+    },
+    {
+      "question": "What happens to performance when more documents are retrieved at test time?",
+      "doc": "rag.pdf",
+      "out_of_scope": false,
+      "expected_pages": [
+        8
+      ],
+      "retrieved_pages": [
+        8,
+        19,
+        9,
+        18
+      ],
+      "status": "ANSWERED",
+      "cited_pages": [
+        8
+      ],
+      "latency_ms": 18227.20720001962,
+      "error": null,
+      "reason": null
+    },
+    {
+      "question": "What is the capital of Peru?",
+      "doc": null,
+      "out_of_scope": true,
+      "expected_pages": [],
+      "retrieved_pages": [
+        7,
+        2,
+        7,
+        10
+      ],
+      "status": "NOT_FOUND",
+      "cited_pages": [],
+      "latency_ms": 49.026799970306456,
+      "error": null,
+      "reason": "BELOW_THRESHOLD"
+    },
+    {
+      "question": "How do I bake sourdough bread at home?",
+      "doc": null,
+      "out_of_scope": true,
+      "expected_pages": [],
+      "retrieved_pages": [
+        3,
+        4,
+        2,
+        4
+      ],
+      "status": "NOT_FOUND",
+      "cited_pages": [],
+      "latency_ms": 74.27719992119819,
+      "error": null,
+      "reason": "BELOW_THRESHOLD"
+    },
+    {
+      "question": "Who painted the Mona Lisa?",
+      "doc": null,
+      "out_of_scope": true,
+      "expected_pages": [],
+      "retrieved_pages": [
+        7,
+        12,
+        13,
+        15
+      ],
+      "status": "NOT_FOUND",
+      "cited_pages": [],
+      "latency_ms": 5883.492300054058,
+      "error": null,
+      "reason": "MODEL_DECLINED"
+    },
+    {
+      "question": "What is the boiling point of water at sea level in Fahrenheit?",
+      "doc": null,
+      "out_of_scope": true,
+      "expected_pages": [],
+      "retrieved_pages": [
+        8,
+        15,
+        5,
+        7
+      ],
+      "status": "NOT_FOUND",
+      "cited_pages": [],
+      "latency_ms": 11804.5575999422,
+      "error": null,
+      "reason": "MODEL_DECLINED"
+    },
+    {
+      "question": "What is the population of Tokyo?",
+      "doc": null,
+      "out_of_scope": true,
+      "expected_pages": [],
+      "retrieved_pages": [
+        19,
+        10,
+        8,
+        15
+      ],
+      "status": "NOT_FOUND",
+      "cited_pages": [],
+      "latency_ms": 40.13490001671016,
+      "error": null,
+      "reason": "BELOW_THRESHOLD"
+    }
+  ]
+}

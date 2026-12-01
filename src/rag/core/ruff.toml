@@ -1,0 +1,25 @@
+# rag.core is pure: no I/O, no third-party adapters (PROJECT.md "Layers", architecture.md §2).
+extend = "../../../pyproject.toml"
+
+[lint]
+# T20 bans print(); TID251 cannot ban builtins.
+extend-select = ["T20"]
+
+[lint.flake8-tidy-imports.banned-api]
+"chromadb".msg = "core does no I/O; use a port implemented in rag.adapters"
+"ollama".msg = "core does no I/O; use a port implemented in rag.adapters"
+"pymupdf".msg = "core does no I/O; use a port implemented in rag.adapters"
+"fitz".msg = "core does no I/O; use a port implemented in rag.adapters"
+"streamlit".msg = "UI belongs in rag.entrypoints"
+"typer".msg = "CLI belongs in rag.entrypoints"
+"structlog".msg = "logging belongs outside core"
+"opentelemetry".msg = "tracing belongs outside core"
+"pydantic_settings".msg = "config belongs in rag.config"
+"os".msg = "core does no I/O"
+"shutil".msg = "core does no I/O"
+"subprocess".msg = "core does no I/O"
+"socket".msg = "core does no I/O"
+"urllib".msg = "core does no I/O"
+"http".msg = "core does no I/O"
+"sqlite3".msg = "core does no I/O"
+"pathlib.Path".msg = "core does no I/O; take bytes or text from an adapter"

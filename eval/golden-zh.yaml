@@ -1,0 +1,82 @@
+# Chinese golden subset for `rag eval --golden eval/golden-zh.yaml` (FR-23, Phase 3 Task 29).
+# PDFs live in samples/ (gitignored):
+#   samples/zh-rag-survey.pdf  https://aclanthology.org/2024.ccl-2.9.pdf
+#     (CCL 2024, 浅谈大模型时代下的检索增强：发展趋势、挑战与展望, 18 pages, Chinese body
+#     with English citations; CC BY 4.0)
+#   samples/zh-ai-plan.pdf     https://www.cicpa.org.cn/ztzl1/hyxxhckzl/zcyxs/201708/W020210419757140330869.pdf
+#     (国务院《新一代人工智能发展规划》国发〔2017〕35号, 29 pages, as published on gov.cn)
+# expected_pages are 1-based PDF pages that state the answer; verified by text search.
+# Out-of-scope questions are about things neither document mentions.
+
+docs:
+  - samples/zh-rag-survey.pdf
+  - samples/zh-ai-plan.pdf
+
+items:
+  # --- 检索增强综述 (CCL 2024) ---
+  - question: 这篇综述的作者来自哪所大学？
+    doc: zh-rag-survey.pdf
+    expected_pages: [1]
+  - question: 检索时机规划分为哪两类判断方法？
+    doc: zh-rag-survey.pdf
+    expected_pages: [3, 4]
+  - question: 稠密检索器如何把一个文档编码成向量？
+    doc: zh-rag-survey.pdf
+    expected_pages: [5]
+  - question: 在检索增强的大模型中，知识冲突涉及哪两种知识来源？
+    doc: zh-rag-survey.pdf
+    expected_pages: [6]
+  - question: LLMLingua 提出了什么样的压缩方法？
+    doc: zh-rag-survey.pdf
+    expected_pages: [7]
+  - question: 单跳问答常用哪些数据集？
+    doc: zh-rag-survey.pdf
+    expected_pages: [8, 9]
+  - question: PopQA 数据集使用什么评价指标？
+    doc: zh-rag-survey.pdf
+    expected_pages: [9]
+  - question: LangChain 是什么？
+    doc: zh-rag-survey.pdf
+    expected_pages: [10]
+
+  # --- 新一代人工智能发展规划 ---
+  - question: 这份规划的文号是什么？
+    doc: zh-ai-plan.pdf
+    expected_pages: [1]
+  - question: 到2020年，人工智能核心产业规模的目标是多少？
+    doc: zh-ai-plan.pdf
+    expected_pages: [5]
+  - question: 第二步目标要求到2025年人工智能核心产业规模超过多少？
+    doc: zh-ai-plan.pdf
+    expected_pages: [6]
+  - question: 到2030年，人工智能带动相关产业的规模目标是多少？
+    doc: zh-ai-plan.pdf
+    expected_pages: [6]
+  - question: 规划的总体部署可以概括为哪几句话？
+    doc: zh-ai-plan.pdf
+    expected_pages: [7]
+  - question: 人工智能教育要与哪些学科专业交叉融合？
+    doc: zh-ai-plan.pdf
+    expected_pages: [15]
+  - question: 规划提出要促进人工智能与哪种技术融合来建立新型社会信用体系？
+    doc: zh-ai-plan.pdf
+    expected_pages: [22]
+  - question: 网络基础设施建设要加快布局哪种通信技术的研发及应用？
+    doc: zh-ai-plan.pdf
+    expected_pages: [23]
+  - question: “核高基”指的是什么？
+    doc: zh-ai-plan.pdf
+    expected_pages: [24]
+  - question: 规划提出建立什么来促进人工智能新技术的利用与扩散？
+    doc: zh-ai-plan.pdf
+    expected_pages: [27]
+
+  # --- Out of scope: must be NOT_FOUND ---
+  - question: 秘鲁的首都是哪里？
+    out_of_scope: true
+  - question: 红烧肉应该怎么做？
+    out_of_scope: true
+  - question: 珠穆朗玛峰有多高？
+    out_of_scope: true
+  - question: 2008年夏季奥运会在哪个城市举办？
+    out_of_scope: true
